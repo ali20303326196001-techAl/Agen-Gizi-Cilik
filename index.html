@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Agen Gizi Cilik - Belajar Makanan Bergizi PJOK Kelas 3 MI</title>
+    <!-- Tailwind CSS untuk Styling Responsif dan Modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka untuk Tipografi Ramah Anak -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #f0fdf4; /* Hijau pastel lembut */
+        }
+        .bouncing-effect {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .pulse-light {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 selection:bg-yellow-200">
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="bg-white border-b-4 border-emerald-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="changeScreen('home')">
+                <span class="text-3xl">🥦</span>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-emerald-600 tracking-wide">AGEN GIZI CILIK</h1>
+                    <p class="text-xs text-amber-500 font-semibold uppercase tracking-wider">Misi Sehat PJOK MI</p>
+                </div>
+            </div>
+            
+            <!-- XP & Badge Tracker Mini -->
+            <div class="flex items-center space-x-2">
+                <div class="bg-amber-100 border-2 border-amber-300 px-3 py-1 rounded-full flex items-center space-x-1">
+                    <span class="text-base md:text-lg">⭐</span>
+                    <span id="header-xp" class="text-xs md:text-sm font-bold text-amber-700">0 XP</span>
+                </div>
+                <button onclick="toggleAudio()" id="btn-audio" class="p-2 bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 rounded-full transition-all">
+                    <span id="audio-icon" class="text-lg">🔊</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6">
+        
+        <!-- ================= SCREEN 1: BERANDA / REGISTRASI AGEN ================= -->
+        <section id="screen-home" class="space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-emerald-400 via-teal-400 to-sky-400 rounded-3xl p-6 md:p-8 text-white shadow-lg relative overflow-hidden">
+                <!-- Ornamen Latar Belakang -->
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">🍎🥦🍗</div>
+                
+                <div class="relative z-10 max-w-xl">
+                    <span class="bg-yellow-300 text-emerald-800 text-xs md:text-sm font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Misi Penyelamatan Tubuh Sehat</span>
+                    <h2 class="text-3xl md:text-5xl font-black mt-3 leading-tight drop-shadow-md">Ayo Jadi Agen Gizi Cilik Masa Depan!</h2>
+                    <p class="text-sm md:text-base text-emerald-50 mt-2 font-medium">Bantu teman-teman kita memilih makanan yang sehat, kumpulkan Lencana Kehormatan, dan jadilah pahlawan kesehatan di madrasahmu!</p>
+                </div>
+                
+                <div class="mt-6 flex flex-wrap gap-3 relative z-10">
+                    <div class="flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-xl text-xs md:text-sm font-medium">
+                        <span>🎯 3 Misi Seru</span>
+                    </div>
+                    <div class="flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-xl text-xs md:text-sm font-medium">
+                        <span>🏆 5 Lencana Keren</span>
+                    </div>
+                    <div class="flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-xl text-xs md:text-sm font-medium">
+                        <span>💪 100% Edukatif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Pendaftaran Agen -->
+            <div class="bg-white border-4 border-emerald-100 rounded-3xl p-6 md:p-8 shadow-sm">
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-700 text-center mb-4">✍️ Registrasi Agen Baru</h3>
+                
+                <div class="max-w-md mx-auto space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-500 mb-1">Siapa Namamu, Agen Hebat?</label>
+                        <input type="text" id="input-agent-name" placeholder="Tulis nama panggilanmu di sini..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-emerald-400 focus:ring-0 text-slate-700 font-semibold transition-all">
+                    </div>
+
+                    <!-- Pilih Avatar -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-500 mb-2">Pilih Karakter Agenmu:</label>
+                        <div class="grid grid-cols-4 gap-3">
+                            <button onclick="selectAvatar('avatar1')" id="avatar-avatar1" class="avatar-option p-2 bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 rounded-2xl transition-all text-center">
+                                <span class="text-3xl md:text-4xl block">👦</span>
+                                <span class="text-xs font-bold text-slate-500 block mt-1">Raka</span>
+                            </button>
+                            <button onclick="selectAvatar('avatar2')" id="avatar-avatar2" class="avatar-option p-2 bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 rounded-2xl transition-all text-center">
+                                <span class="text-3xl md:text-4xl block">👧</span>
+                                <span class="text-xs font-bold text-slate-500 block mt-1">Siti</span>
+                            </button>
+                            <button onclick="selectAvatar('avatar3')" id="avatar-avatar3" class="avatar-option p-2 bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 rounded-2xl transition-all text-center">
+                                <span class="text-3xl md:text-4xl block">👲</span>
+                                <span class="text-xs font-bold text-slate-500 block mt-1">Ahmad</span>
+                            </button>
+                            <button onclick="selectAvatar('avatar4')" id="avatar-avatar4" class="avatar-option p-2 bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 rounded-2xl transition-all text-center">
+                                <span class="text-3xl md:text-4xl block">🧕</span>
+                                <span class="text-xs font-bold text-slate-500 block mt-1">Aisyah</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="registerAgent()" class="w-full bg-emerald-500 hover:bg-emerald-600 active:translate-y-1 text-white font-extrabold text-lg py-4 rounded-2xl transition-all shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
+                        <span>🚀 Mulai Petualangan Gizi!</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Petunjuk untuk Orang Tua / Guru -->
+            <div class="bg-sky-50 border-2 border-sky-100 rounded-2xl p-4 text-xs md:text-sm text-sky-800">
+                <h4 class="font-bold mb-1">💡 Informasi untuk Guru & Orang Tua:</h4>
+                <p>Aplikasi ini dirancang berdasarkan modul kurikulum PJOK Kelas 3 MI tentang Makanan Bergizi Seimbang. Menggunakan simulasi interaktif tanpa iklan, aman, dan menyimpan progres secara otomatis di perangkat ini.</p>
+            </div>
+        </section>
+
+
+        <!-- ================= SCREEN 2: MARKAS AGEN (DASHBOARD MISI) ================= -->
+        <section id="screen-dashboard" class="hidden space-y-6">
+            <!-- Profil Singkat Agen -->
+            <div class="bg-white border-4 border-emerald-200 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 bg-emerald-100 border-2 border-emerald-300 rounded-full flex items-center justify-center text-4xl" id="dash-avatar-display">
+                        👦
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs bg-emerald-500 text-white font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Pangkat: Taruna Gizi</span>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-700" id="dash-name-display">Agen Raka</h3>
+                        <p class="text-xs md:text-sm text-slate-400">Siap melaksanakan misi kebaikan hari ini!</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                    <span class="text-2xl">🏆</span>
+                    <div>
+                        <div class="text-xs text-slate-500 font-bold">Total Poin Kita</div>
+                        <div class="text-lg md:text-xl font-extrabold text-amber-600" id="dash-points-display">120 XP</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Misi Utama -->
+            <div>
+                <h3 class="text-lg md:text-xl font-black text-slate-700 mb-3 flex items-center space-x-2">
+                    <span>🗺️</span> <span>Peta Misi Pembelajaran</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- MISI 1: Ensiklopedia Gizi -->
+                    <div class="bg-white hover:bg-emerald-50/50 border-4 border-emerald-100 rounded-2xl p-5 shadow-sm transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">Belajar & Eksplorasi</span>
+                                <span class="text-2xl">📚</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-700">Misi 1: Ensiklopedia Makanan Bergizi</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pelajari jenis-jenis zat gizi penting seperti Karbohidrat, Protein, Vitamin, Lemak Sehat, dan Air agar tubuh tumbuh kuat!</p>
+                        </div>
+                        <button onclick="changeScreen('explore')" class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 rounded-xl text-sm transition-all">
+                            Mulai Belajar ➔
+                        </button>
+                    </div>
+
+                    <!-- MISI 2: Isi Piringku (Plate Builder) -->
+                    <div class="bg-white hover:bg-yellow-50/50 border-4 border-yellow-100 rounded-2xl p-5 shadow-sm transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-yellow-100 text-yellow-700 text-xs font-bold px-2.5 py-1 rounded-full">Praktik Kreatif</span>
+                                <span class="text-2xl">🍽️</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-700">Misi 2: Koki Piring Sehat</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Susun menu piring makan sehatmu sendiri sesuai aturan "Isi Piringku" dari Kementerian Kesehatan RI!</p>
+                        </div>
+                        <button onclick="changeScreen('piringku')" class="mt-4 w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 rounded-xl text-sm transition-all">
+                            Lanjutkan Misi ➔
+                        </button>
+                    </div>
+
+                    <!-- MISI 3: Lab Energi (Impact Simulator) -->
+                    <div class="bg-white hover:bg-orange-50/50 border-4 border-orange-100 rounded-2xl p-5 shadow-sm transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-orange-100 text-orange-700 text-xs font-bold px-2.5 py-1 rounded-full">Simulasi Sains</span>
+                                <span class="text-2xl">🧪</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-700">Misi 3: Laboratorium Energi</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Beri makan karaktermu dan lihat dampaknya secara langsung terhadap tingkat energi dan kesehatan tubuhnya!</p>
+                        </div>
+                        <button onclick="changeScreen('impact')" class="mt-4 w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 rounded-xl text-sm transition-all">
+                            Lanjutkan Misi ➔
+                        </button>
+                    </div>
+
+                    <!-- MISI 4: Detektif Gizi (Quiz) -->
+                    <div class="bg-white hover:bg-sky-50/50 border-4 border-sky-100 rounded-2xl p-5 shadow-sm transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-sky-100 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-full">Ujian Agen</span>
+                                <span class="text-2xl">🕵️‍♂️</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-700">Misi 4: Kuis Detektif Gizi</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Uji pengetahuan keagenanmu dengan memecahkan berbagai teka-teki gizi sehat untuk meraih kelulusan!</p>
+                        </div>
+                        <button onclick="changeScreen('quiz')" class="mt-4 w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 rounded-xl text-sm transition-all">
+                            Mulai Ujian ➔
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lemari Lencana Penghargaan -->
+            <div class="bg-white border-4 border-slate-200 rounded-3xl p-6 shadow-sm">
+                <h3 class="text-lg md:text-xl font-black text-slate-700 mb-3 flex items-center space-x-2">
+                    <span>🏅</span> <span>Lemari Lencana Kehormatan</span>
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="badges-container">
+                    <!-- Dinamis via JS -->
+                </div>
+            </div>
+
+            <!-- Tombol Keluar / Reset & Berbagi -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                <button onclick="shareGame()" class="flex-grow bg-blue-500 hover:bg-blue-600 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-sm transition-all flex items-center justify-center space-x-2">
+                    <span>🔗 Bagikan ke Teman</span>
+                </button>
+                <button onclick="resetData()" class="bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-rose-600 font-bold py-3 px-6 rounded-2xl text-sm transition-all">
+                    Reset Progres Belajar
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= SCREEN 3: MISI 1 - ENSIKLOPEDIA GIZI ================= -->
+        <section id="screen-explore" class="hidden space-y-6">
+            <!-- Header Section -->
+            <div class="flex items-center justify-between">
+                <button onclick="changeScreen('dashboard')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center space-x-1">
+                    <span>⬅️ Kembali ke Markas</span>
+                </button>
+                <span class="text-xs bg-emerald-100 text-emerald-800 font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Misi 1 dari 4</span>
+            </div>
+
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl p-6 text-white">
+                <h3 class="text-2xl font-black">📚 Ensiklopedia Makanan Bergizi</h3>
+                <p class="text-xs md:text-sm text-emerald-50 mt-1">Klik setiap tab di bawah ini untuk mempelajari rahasia kekuatan di dalam makanan sehat kita!</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex overflow-x-auto gap-2 py-1 scrollbar-none">
+                <button onclick="showExploreCategory('karbo')" id="tab-karbo" class="tab-btn px-4 py-2.5 rounded-full font-bold text-xs md:text-sm whitespace-nowrap transition-all border-2">
+                    🌾 Karbohidrat
+                </button>
+                <button onclick="showExploreCategory('protein')" id="tab-protein" class="tab-btn px-4 py-2.5 rounded-full font-bold text-xs md:text-sm whitespace-nowrap transition-all border-2">
+                    🍗 Protein
+                </button>
+                <button onclick="showExploreCategory('vit')" id="tab-vit" class="tab-btn px-4 py-2.5 rounded-full font-bold text-xs md:text-sm whitespace-nowrap transition-all border-2">
+                    🥦 Vitamin & Mineral
+                </button>
+                <button onclick="showExploreCategory('lemak')" id="tab-lemak" class="tab-btn px-4 py-2.5 rounded-full font-bold text-xs md:text-sm whitespace-nowrap transition-all border-2">
+                    🥑 Lemak Sehat
+                </button>
+                <button onclick="showExploreCategory('air')" id="tab-air" class="tab-btn px-4 py-2.5 rounded-full font-bold text-xs md:text-sm whitespace-nowrap transition-all border-2">
+                    🥛 Air & Susu
+                </button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="bg-white border-4 border-emerald-100 rounded-3xl p-6 shadow-sm min-h-[300px] flex flex-col justify-between">
+                <div id="explore-content-area" class="space-y-4">
+                    <!-- Konten dinamis dari JS -->
+                </div>
+
+                <div class="border-t border-slate-100 pt-4 mt-6 flex justify-between items-center">
+                    <button onclick="speakCurrentExploration()" class="bg-indigo-100 hover:bg-indigo-200 border-2 border-indigo-200 px-4 py-2 rounded-xl text-xs md:text-sm font-bold text-indigo-700 flex items-center space-x-1">
+                        <span>📢 Dengarkan Suara</span>
+                    </button>
+                    
+                    <button onclick="claimExplorationXP()" id="btn-claim-explore" class="bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm transition-all shadow-md">
+                        Selesai Membaca (+25 XP)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SCREEN 4: MISI 2 - KOKI PIRING SEHAT ================= -->
+        <section id="screen-piringku" class="hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <button onclick="changeScreen('dashboard')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center space-x-1">
+                    <span>⬅️ Kembali ke Markas</span>
+                </button>
+                <span class="text-xs bg-yellow-100 text-yellow-800 font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Misi 2 dari 4</span>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-500 to-yellow-500 rounded-2xl p-6 text-white">
+                <h3 class="text-2xl font-black">🍽️ Koki Piring Sehat: Isi Piringku</h3>
+                <p class="text-xs md:text-sm text-yellow-50 mt-1">Susun piring makan gizi seimbangmu. Klik kategori makanan di bawah, lalu pilih item untuk ditaruh di piring!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- SISI KIRI: Piring Interaktif -->
+                <div class="md:col-span-7 bg-white border-4 border-yellow-100 rounded-3xl p-6 shadow-sm flex flex-col items-center justify-center">
+                    <h4 class="text-sm font-extrabold text-slate-500 mb-4 text-center">PIRING MAKAN SEHATKU</h4>
+                    
+                    <!-- Desain Piring Melingkar -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-8 border-slate-200 shadow-inner overflow-hidden grid grid-cols-2 grid-rows-2">
+                        <!-- Sayuran (Kiri Atas) -->
+                        <div id="plate-sayuran" onclick="openPlateSelector('sayuran')" class="border-r-2 border-b-2 border-slate-200 bg-emerald-50 hover:bg-emerald-100 cursor-pointer flex flex-col items-center justify-center p-2 transition-all relative">
+                            <span class="text-xs text-emerald-800 font-black absolute top-2 left-2 bg-emerald-200 px-1.5 py-0.5 rounded">SAYURAN</span>
+                            <div class="text-4xl" id="plate-sayuran-emoji">🥗</div>
+                            <span class="text-[10px] font-bold text-emerald-600 mt-1 text-center" id="plate-sayuran-label">Klik untuk memilih</span>
+                        </div>
+                        
+                        <!-- Karbohidrat / Makanan Pokok (Kanan Atas) -->
+                        <div id="plate-karbo" onclick="openPlateSelector('karbo')" class="border-l-2 border-b-2 border-slate-200 bg-amber-50 hover:bg-amber-100 cursor-pointer flex flex-col items-center justify-center p-2 transition-all relative">
+                            <span class="text-xs text-amber-800 font-black absolute top-2 right-2 bg-amber-200 px-1.5 py-0.5 rounded">MAKANAN POKOK</span>
+                            <div class="text-4xl" id="plate-karbo-emoji">🍚</div>
+                            <span class="text-[10px] font-bold text-amber-600 mt-1 text-center" id="plate-karbo-label">Klik untuk memilih</span>
+                        </div>
+
+                        <!-- Buah-Buahan (Kiri Bawah) -->
+                        <div id="plate-buahan" onclick="openPlateSelector('buahan')" class="border-r-2 border-t-2 border-slate-200 bg-red-50 hover:bg-red-100 cursor-pointer flex flex-col items-center justify-center p-2 transition-all relative">
+                            <span class="text-xs text-red-800 font-black absolute bottom-2 left-2 bg-red-200 px-1.5 py-0.5 rounded">BUAH</span>
+                            <div class="text-4xl" id="plate-buahan-emoji">🍎</div>
+                            <span class="text-[10px] font-bold text-red-600 mt-1 text-center" id="plate-buahan-label">Klik untuk memilih</span>
+                        </div>
+
+                        <!-- Lauk Pauk / Protein (Kanan Bawah) -->
+                        <div id="plate-lauk" onclick="openPlateSelector('lauk')" class="border-l-2 border-t-2 border-slate-200 bg-orange-50 hover:bg-orange-100 cursor-pointer flex flex-col items-center justify-center p-2 transition-all relative">
+                            <span class="text-xs text-orange-800 font-black absolute bottom-2 right-2 bg-orange-200 px-1.5 py-0.5 rounded">LAUK PAUK</span>
+                            <div class="text-4xl" id="plate-lauk-emoji">🍗</div>
+                            <span class="text-[10px] font-bold text-orange-600 mt-1 text-center" id="plate-lauk-label">Klik untuk memilih</span>
+                        </div>
+                    </div>
+
+                    <!-- Indikator Keseimbangan Gizi Piring -->
+                    <div class="w-full mt-6 space-y-2">
+                        <div class="flex justify-between text-xs font-bold text-slate-500">
+                            <span>Keseimbangan Menu:</span>
+                            <span id="piring-score-text" class="text-emerald-600">Lengkap & Seimbang!</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                            <div id="piring-progress-bar" class="bg-emerald-500 h-full transition-all duration-500" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SISI KANAN: Pilihan Bahan Makanan -->
+                <div class="md:col-span-5 flex flex-col justify-between">
+                    <div class="bg-white border-4 border-yellow-100 rounded-3xl p-5 shadow-sm space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">💡</span>
+                            <h4 class="text-sm font-extrabold text-slate-600" id="selector-title">Pilih Bahan Makanan Anda</h4>
+                        </div>
+                        
+                        <!-- Grid Item Makanan Dinamis -->
+                        <div id="food-items-selector" class="grid grid-cols-2 gap-2 max-h-[220px] overflow-y-auto pr-1">
+                            <!-- Diisi via JS sesuai kategori yang sedang diklik -->
+                        </div>
+
+                        <!-- Deskripsi Gizi Item yang Terpilih -->
+                        <div id="food-item-desc-box" class="bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 text-xs text-slate-500 min-h-[70px]">
+                            Klik salah satu makanan di atas untuk melihat rahasia kesehatannya!
+                        </div>
+                    </div>
+
+                    <!-- Tombol Selesai Evaluasi -->
+                    <button onclick="evaluatePiringku()" class="mt-4 w-full bg-yellow-500 hover:bg-yellow-600 text-white font-extrabold py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center space-x-2">
+                        <span>🚀 Evaluasi Menu Makananku</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SCREEN 5: MISI 3 - LAB ENGERGI & DAMPAK ================= -->
+        <section id="screen-impact" class="hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <button onclick="changeScreen('dashboard')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center space-x-1">
+                    <span>⬅️ Kembali ke Markas</span>
+                </button>
+                <span class="text-xs bg-orange-100 text-orange-800 font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Misi 3 dari 4</span>
+            </div>
+
+            <div class="bg-gradient-to-r from-orange-500 to-amber-500 rounded-2xl p-6 text-white">
+                <h3 class="text-2xl font-black">🧪 Laboratorium Energi Karakter</h3>
+                <p class="text-xs md:text-sm text-orange-50 mt-1">Uji coba dampak makanan! Beri makan temanmu "Riko" dan saksikan bagaimana energi serta kesehatan tubuhnya berubah secara langsung.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- SISI KIRI: Karakter & Status Batang -->
+                <div class="md:col-span-6 bg-white border-4 border-orange-100 rounded-3xl p-6 shadow-sm flex flex-col items-center justify-between min-h-[350px]">
+                    <!-- Karakter Riko -->
+                    <div class="text-center space-y-2 py-4">
+                        <div id="riko-emoji" class="text-8xl bouncing-effect filter transition-all duration-300">👦</div>
+                        <h4 id="riko-status-title" class="text-lg font-black text-slate-700 mt-2">Riko (Sedang Cukup Sehat)</h4>
+                        <p id="riko-status-speech" class="text-xs bg-slate-50 border border-slate-100 text-slate-500 rounded-xl px-4 py-2 max-w-xs mx-auto">"Halo! Aku siap beraktivitas hari ini. Beri aku makan sehat ya!"</p>
+                    </div>
+
+                    <!-- Parameter Kesehatan & Energi -->
+                    <div class="w-full space-y-3">
+                        <!-- Batang Energi -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
+                                <span>⚡ Tingkat Energi Tubuh</span>
+                                <span id="riko-energy-val" class="text-orange-500">50%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border">
+                                <div id="riko-energy-bar" class="bg-gradient-to-r from-amber-400 to-orange-500 h-full transition-all duration-500" style="width: 50%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Batang Kesehatan -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
+                                <span>❤️ Indeks Kesehatan Organ</span>
+                                <span id="riko-health-val" class="text-emerald-500">50%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border">
+                                <div id="riko-health-bar" class="bg-gradient-to-r from-teal-400 to-emerald-500 h-full transition-all duration-500" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SISI KANAN: Dispenser Makanan & Minuman -->
+                <div class="md:col-span-6 bg-white border-4 border-orange-100 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-sm font-extrabold text-slate-500 mb-3 uppercase tracking-wider">Dispenser Makanan & Minuman</h4>
+                        <p class="text-xs text-slate-400 mb-4">Klik salah satu makanan di bawah ini untuk disajikan ke Riko:</p>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- Sehat -->
+                            <button onclick="feedRiko('apel')" class="flex items-center space-x-3 p-3 bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 hover:border-emerald-300 rounded-2xl transition-all">
+                                <span class="text-3xl">🍎</span>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-emerald-800 block">Apel Segar</span>
+                                    <span class="text-[10px] text-slate-500">Buah Alami</span>
+                                </div>
+                            </button>
+
+                            <!-- Kurang Sehat -->
+                            <button onclick="feedRiko('donat')" class="flex items-center space-x-3 p-3 bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 hover:border-rose-300 rounded-2xl transition-all">
+                                <span class="text-3xl">🍩</span>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-rose-800 block">Donat Gula</span>
+                                    <span class="text-[10px] text-slate-500">Tinggi Gula</span>
+                                </div>
+                            </button>
+
+                            <!-- Sehat -->
+                            <button onclick="feedRiko('telur')" class="flex items-center space-x-3 p-3 bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 hover:border-emerald-300 rounded-2xl transition-all">
+                                <span class="text-3xl">🥚</span>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-emerald-800 block">Telur Rebus</span>
+                                    <span class="text-[10px] text-slate-500">Protein Tinggi</span>
+                                </div>
+                            </button>
+
+                            <!-- Kurang Sehat -->
+                            <button onclick="feedRiko('soda')" class="flex items-center space-x-3 p-3 bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 hover:border-rose-300 rounded-2xl transition-all">
+                                <span class="text-3xl">🥤</span>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-rose-800 block">Minuman Soda</span>
+                                    <span class="text-[10px] text-slate-500">Pemanis Buatan</span>
+                                </div>
+                            </button>
+
+                            <!-- Sehat -->
+                            <button onclick="feedRiko('sayur')" class="flex items-center space-x-3 p-3 bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 hover:border-emerald-300 rounded-2xl transition-all">
+                                <span class="text-3xl">🥦</span>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-emerald-800 block">Sup Sayur</span>
+                                    <span class="text-[10px] text-slate-500">Kaya Serat</span>
+                                </div>
+                            </button>
+
+                            <!-- Kurang Sehat -->
+                            <button onclick="feedRiko('mie')" class="flex items-center space-x-3 p-3 bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 hover:border-rose-300 rounded-2xl transition-all">
+                                <span class="text-3xl">🍜</span>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-rose-800 block">Mie Instan</span>
+                                    <span class="text-[10px] text-slate-500">Tinggi Natrium</span>
+                                </div>
+                            </button>
+
+                            <!-- Sehat -->
+                            <button onclick="feedRiko('air')" class="flex items-center space-x-3 p-3 bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 hover:border-emerald-300 rounded-2xl transition-all">
+                                <span class="text-3xl">🥛</span>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-emerald-800 block">Air Putih</span>
+                                    <span class="text-[10px] text-slate-500">Bebas Kalori</span>
+                                </div>
+                            </button>
+
+                            <!-- Netral / Keripik -->
+                            <button onclick="feedRiko('keripik')" class="flex items-center space-x-3 p-3 bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 hover:border-rose-300 rounded-2xl transition-all">
+                                <span class="text-3xl">🍿</span>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-rose-800 block">Keripik Asin</span>
+                                    <span class="text-[10px] text-slate-500">Kadar Garam</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Reset Simulasi Riko -->
+                    <div class="mt-6 flex gap-3">
+                        <button onclick="resetRikoSim()" class="flex-grow bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-xs md:text-sm transition-all border">
+                            Reset Kondisi Riko
+                        </button>
+                        <button onclick="claimImpactXP()" id="btn-claim-impact" class="bg-orange-500 hover:bg-orange-600 text-white font-extrabold py-3 px-6 rounded-2xl text-xs md:text-sm transition-all shadow-md">
+                            Selesai Penelitian (+30 XP)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SCREEN 6: MISI 4 - KUIS DETEKTIF GIZI ================= -->
+        <section id="screen-quiz" class="hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <button onclick="changeScreen('dashboard')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center space-x-1">
+                    <span>⬅️ Kembali ke Markas</span>
+                </button>
+                <span class="text-xs bg-sky-100 text-sky-800 font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Misi 4 dari 4</span>
+            </div>
+
+            <!-- Quiz Progress -->
+            <div class="flex justify-between items-center text-xs font-bold text-slate-500">
+                <span>Progres Ujian Detektif:</span>
+                <span id="quiz-progress-text">Soal 1 dari 5</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-sky-500 h-full transition-all duration-300" style="width: 20%"></div>
+            </div>
+
+            <!-- Kartu Pertanyaan -->
+            <div class="bg-white border-4 border-sky-100 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+                <div class="bg-sky-50 border-2 border-sky-100 rounded-2xl p-4 flex items-start space-x-3">
+                    <span class="text-3xl">🕵️‍♂️</span>
+                    <div>
+                        <h4 class="text-xs font-bold text-sky-700 uppercase tracking-wide">Analisis Kasus Gizi:</h4>
+                        <p id="quiz-question-text" class="text-base md:text-lg font-bold text-slate-700 mt-1">Mengapa kita harus sarapan pagi sebelum berangkat sekolah?</p>
+                    </div>
+                </div>
+
+                <!-- Grid Opsi Jawaban -->
+                <div class="grid grid-cols-1 gap-3" id="quiz-options-container">
+                    <!-- Dinamis via JS -->
+                </div>
+
+                <!-- Area Umpan Balik Instan -->
+                <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm font-bold flex items-center space-x-3 transition-all duration-300">
+                    <!-- Diisi dinamis -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SCREEN 7: RINGKASAN BELAJAR & PENGHARGAAN ================= -->
+        <section id="screen-achievements" class="hidden space-y-6 text-center">
+            <div class="bg-gradient-to-br from-amber-400 via-orange-400 to-yellow-500 rounded-3xl p-8 text-white shadow-lg space-y-4">
+                <div class="text-7xl bouncing-effect">🎓</div>
+                <h3 class="text-3xl md:text-4xl font-black">Selamat, Agen Luar Biasa!</h3>
+                <p class="text-sm md:text-base text-amber-50 max-w-md mx-auto">Kamu telah berhasil menyelesaikan seluruh Misi Agen Gizi Cilik dengan nilai gemilang. Kamu kini resmi menjadi Pahlawan Kesehatan Madrasah!</p>
+                
+                <div class="flex justify-center space-x-4 py-4">
+                    <div class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-2xl">
+                        <div class="text-xs font-bold text-yellow-100">Poin Terkumpul</div>
+                        <div class="text-2xl font-black" id="final-points">120 XP</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-2xl">
+                        <div class="text-xs font-bold text-yellow-100">Pangkat Agen</div>
+                        <div class="text-2xl font-black">Utama</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lemari Lencana Akhir -->
+            <div class="bg-white border-4 border-emerald-100 rounded-3xl p-6 shadow-sm">
+                <h4 class="text-lg font-extrabold text-slate-700 mb-4">Lencana yang Berhasil Kamu Bawa Pulang:</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 justify-center" id="final-badges-container">
+                    <!-- Dinamis -->
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Akhir -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                <button onclick="resetData()" class="flex-grow bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-4 px-6 rounded-2xl shadow-md transition-all flex items-center justify-center space-x-2">
+                    <span>🔄 Main Lagi dari Awal</span>
+                </button>
+                <button onclick="shareGame()" class="flex-grow bg-blue-500 hover:bg-blue-600 text-white font-extrabold py-4 px-6 rounded-2xl shadow-md transition-all flex items-center justify-center space-x-2">
+                    <span>📢 Bagikan ke WhatsApp Guru / Teman</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER / CREDIT -->
+    <footer class="bg-white border-t-2 border-slate-100 py-6 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-2">
+            <p class="text-xs text-slate-400 font-medium">Aplikasi Pembelajaran Mandiri PJOK Kelas 3 MI - Tema: Makanan Bergizi Seimbang</p>
+            <p class="text-[10px] text-slate-300">Dibuat dengan cinta untuk masa depan anak Indonesia yang sehat, kuat, dan cerdas.</p>
+        </div>
+    </footer>
+
+    <!-- NOTIFIKASI TOAST / MODAL KUSTOM (Menghindari alert standar browser) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full px-4">
+        <!-- Dinamis diisi via JS -->
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- JAVASCRIPT LOGIC & SIMULATION SYSTEM -->
+    <!-- ================================================================= -->
+    <script>
+        // --- DATA STATE APLIKASI ---
+        let appState = {
+            agentName: '',
+            avatar: 'avatar1',
+            xp: 0,
+            unlockedBadges: [],
+            currentScreen: 'home',
+            exploredCategories: [], // melacak kategori yang dibaca di Misi 1
+            piringku: {
+                karbo: null,
+                sayuran: null,
+                buahan: null,
+                lauk: null
+            },
+            riko: {
+                energy: 50,
+                health: 50
+            },
+            quiz: {
+                currentQuestionIndex: 0,
+                score: 0
+            },
+            audioEnabled: true
+        };
+
+        // --- SISTEM SUARA SINTESIS & AUDI0 (Web Audio API) ---
+        // Membuat nada suara sintetis agar tidak bergantung pada file MP3 eksternal
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!appState.audioEnabled) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    // Nada tinggi ceria melompat naik
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime); // A4
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15); // A5
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'fail') {
+                    // Nada rendah jatuh mendengung
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                    osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.25); // A2
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'click') {
+                    // Ketukan pendek halus
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.08);
+                } else if (type === 'level-up') {
+                    // Fanfare singkat
+                    const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+                    notes.forEach((freq, index) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.frequency.value = freq;
+                        g.gain.setValueAtTime(0.1, audioCtx.currentTime + (index * 0.1));
+                        g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + (index * 0.1) + 0.25);
+                        o.start(audioCtx.currentTime + (index * 0.1));
+                        o.stop(audioCtx.currentTime + (index * 0.1) + 0.25);
+                    });
+                }
+            } catch (error) {
+                console.log("AudioContext belum diaktifkan oleh interaksi pengguna.", error);
+            }
+        }
+
+        // --- SISTEM SUARA NARASI TEKS-KE-SUARA (Web Speech API) ---
+        function speakText(text) {
+            if (!appState.audioEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel(); // batalkan suara sebelumnya
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'id-ID'; // Gunakan bahasa Indonesia
+            utterance.rate = 1.0;
+            utterance.pitch = 1.2; // Sedikit lebih cempreng/ramah anak
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleAudio() {
+            appState.audioEnabled = !appState.audioEnabled;
+            const btn = document.getElementById('btn-audio');
+            const icon = document.getElementById('audio-icon');
+            if (appState.audioEnabled) {
+                icon.textContent = '🔊';
+                btn.className = "p-2 bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 rounded-full transition-all";
+                showToast("Suara Aktif", "Narasi & efek suara siap menemani belajarmu!");
+                speakText("Suara diaktifkan");
+            } else {
+                icon.textContent = '🔇';
+                btn.className = "p-2 bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 rounded-full transition-all";
+                window.speechSynthesis.cancel();
+            }
+            saveToLocalStorage();
+        }
+
+
+        // --- KAMUS DATA MATERI PEMBELAJARAN ---
+        const exploreData = {
+            karbo: {
+                title: "🌾 Kelompok Karbohidrat (Bahan Bakar Tubuh)",
+                role: "Sebagai **Bahan Bakar Utama** tubuh kita untuk berlari, bermain bola, belajar, dan beraktivitas fisik.",
+                examples: [
+                    { name: "Nasi Putih / Merah", desc: "Makanan pokok andalan anak Indonesia untuk energi harian." },
+                    { name: "Ubi / Singkong", desc: "Karbohidrat alami yang manis dan sangat baik untuk pencernaan." },
+                    { name: "Roti Gandum", desc: "Mengandung serat tinggi yang membuat perut terasa kenyang lebih lama." },
+                    { name: "Jagung Rebus", desc: "Kaya akan serat pangan dan vitamin untuk menjaga daya tahan tubuh." }
+                ],
+                trivia: "Tahukah kamu? Jika kekurangan karbohidrat, tubuhmu akan terasa lemas, mengantuk, dan tidak bertenaga saat pelajaran olahraga PJOK!"
+            },
+            protein: {
+                title: "🍗 Kelompok Protein (Zat Pembangun Tubuh)",
+                role: "Sebagai **Batu Bata Pembangun** tubuh. Membantu ototmu tumbuh besar, kuat, serta memperbaiki sel tubuh yang terluka.",
+                examples: [
+                    { name: "Telur Dada/Rebus", desc: "Protein termurah dengan gizi super lengkap untuk kecerdasan otak." },
+                    { name: "Ikan Segar", desc: "Mengandung Omega-3 yang membuat kamu pintar membaca dan berhitung!" },
+                    { name: "Daging Ayam & Sapi", desc: "Membentuk otot lengan dan kaki yang kuat untuk berlari kencang." },
+                    { name: "Tahu & Tempe", desc: "Protein nabati asli Indonesia yang sangat menyehatkan lambung." }
+                ],
+                trivia: "Ingin tumbuh tinggi melampaui tinggi ayah dan ibumu? Pastikan piring makanmu selalu diisi dengan lauk protein yang cukup setiap hari!"
+            },
+            vit: {
+                title: "🥦 Kelompok Vitamin & Mineral (Zat Pelindung)",
+                role: "Sebagai **Perisai Pelindung** tubuh dari serangan berbagai kuman, bakteri jahat, virus flu, dan penyakit menular lainnya.",
+                examples: [
+                    { name: "Bayam & Kangkung", desc: "Kaya zat besi untuk mencegah anemia agar wajah tidak pucat lesu." },
+                    { name: "Wortel Manis", desc: "Mengandung Vitamin A melimpah agar matamu jernih dan tajam." },
+                    { name: "Jeruk & Pepaya", desc: "Gudang Vitamin C untuk gusi sehat dan mempercepat sembuhnya sariawan." },
+                    { name: "Pisang Mas", desc: "Mengandung kalium tinggi untuk meredakan kram otot setelah berlari." }
+                ],
+                trivia: "Sayuran berwarna hijau tua dan buah berwarna cerah adalah senjata rahasia para atlet hebat agar tidak mudah jatuh sakit!"
+            },
+            lemak: {
+                title: "🥑 Kelompok Lemak Sehat (Cadangan Energi)",
+                role: "Sebagai **Pelumas Persendian** dan cadangan energi darurat, serta membantu tubuh menyerap vitamin penting.",
+                examples: [
+                    { name: "Buah Alpukat", desc: "Lemak nabati super lembut yang sangat lezat untuk pertumbuhan sel otak." },
+                    { name: "Kacang Tanah & Almond", desc: "Camilan renyah yang melindungi kekuatan jantungmu." },
+                    { name: "Minyak Zaitun / Kelapa", desc: "Membantu menumis makanan agar lebih harum dan gurih alami." }
+                ],
+                trivia: "Ingat ya! Lemak sehat berbeda dengan lemak jahat pada gorengan yang menggunakan minyak kotor berulang kali. Pilih yang sehat!"
+            },
+            air: {
+                title: "🥛 Kelompok Air & Susu (Cairan Pendukung)",
+                role: "Menjaga **Suhu Tubuh Tetap Dingin** saat berolahraga, mencegah dehidrasi, serta melancarkan aliran darah ke otak.",
+                examples: [
+                    { name: "Air Putih Bersih", desc: "Minuman nomor satu di dunia! Wajib diminum minimal 8 gelas sehari." },
+                    { name: "Susu Segar", desc: "Mengandung kalsium tinggi untuk memperkokoh tulang dan gigimu." }
+                ],
+                trivia: "Saat kamu merasa haus, itu tandanya otakmu sudah mulai kekurangan air! Segera minum air putih agar tidak pusing saat belajar."
+            }
+        };
+
+        const foodItemsDB = {
+            karbo: [
+                { id: 'k1', emoji: '🍚', name: 'Nasi Merah', type: 'sehat', xp: 10, desc: 'Nasi merah mengandung serat tinggi dan energi bersih tahan lama!' },
+                { id: 'k2', emoji: '🍞', name: 'Roti Gandum', type: 'sehat', xp: 10, desc: 'Roti gandum baik untuk pencernaan sehatmu.' },
+                { id: 'k3', emoji: '🍟', name: 'Kentang Goreng', type: 'kurang', xp: 5, desc: 'Kentang goreng mengandung minyak jenuh berlebih jika dikonsumsi harian.' },
+                { id: 'k4', emoji: '🌽', name: 'Jagung Manis', type: 'sehat', xp: 10, desc: 'Jagung manis kaya vitamin pendukung mata sehat.' }
+            ],
+            sayuran: [
+                { id: 's1', emoji: '🥦', name: 'Bayam & Wortel', type: 'sehat', xp: 10, desc: 'Duet sayuran super untuk imunitas tubuh dan mata jernih!' },
+                { id: 's2', emoji: '🥗', name: 'Salad Sayur', type: 'sehat', xp: 10, desc: 'Kaya vitamin segar tanpa pengawet.' },
+                { id: 's3', emoji: '🥫', name: 'Sayur Kaleng', type: 'kurang', xp: 5, desc: 'Sayuran olahan pabrik sering kehilangan vitamin alaminya.' }
+            ],
+            buahan: [
+                { id: 'b1', emoji: '🍎', name: 'Apel Merah', type: 'sehat', xp: 10, desc: 'Mengandung antioksidan tinggi pembasmi bakteri jahat.' },
+                { id: 'b2', emoji: '🍌', name: 'Pisang Ambon', type: 'sehat', xp: 10, desc: 'Makanan terbaik penambah energi instan sebelum berolahraga.' },
+                { id: 'b3', emoji: '🍭', name: 'Permen Buah', type: 'kurang', xp: 2, desc: 'Ini gula buatan! Bisa merusak gigi indahmu dan bikin batuk.' }
+            ],
+            lauk: [
+                { id: 'l1', emoji: '🍗', name: 'Ayam Panggang', type: 'sehat', xp: 10, desc: 'Protein murni pembentuk otot kuat tanpa lemak jenuh tinggi.' },
+                { id: 'l2', emoji: '🐟', name: 'Ikan Bakar', type: 'sehat', xp: 10, desc: 'Kaya nutrisi Omega-3 agar kamu makin cerdas di kelas!' },
+                { id: 'l3', emoji: '🥓', name: 'Daging Asap', type: 'kurang', xp: 5, desc: 'Mengandung kadar garam pengawet tinggi yang tidak baik untuk ginjal.' }
+            ]
+        };
+
+        const quizData = [
+            {
+                question: "Zat makanan apa yang berfungsi utama sebagai 'bahan bakar utama' bagi tubuh kita untuk berolahraga dan belajar?",
+                options: [
+                    { text: "Vitamin dan Mineral", correct: false, reason: "Salah. Vitamin adalah zat pelindung, bukan bahan bakar utama." },
+                    { text: "Karbohidrat (seperti Nasi, Ubi)", correct: true, reason: "Hebat! Karbohidrat adalah bensin utama tubuh kita." },
+                    { text: "Lemak Jenuh", correct: false, reason: "Salah. Lemak jenuh berlebih justru berbahaya bagi pembuluh darah." }
+                ]
+            },
+            {
+                question: "Siti ingin mempercepat penyembuhan luka lecet di lututnya setelah terjatuh saat lari. Zat gizi apa yang paling ia butuhkan?",
+                options: [
+                    { text: "Protein (seperti Telur dan Tempe)", correct: true, reason: "Luar biasa! Protein bertindak sebagai zat pembangun sel tubuh baru." },
+                    { text: "Gula Pasir", correct: false, reason: "Salah. Gula berlebih malah bisa memicu peradangan pada tubuh." },
+                    { text: "Air Putih Dingin", correct: false, reason: "Kurang tepat. Air menjaga hidrasi, tapi proteinlah yang membangun jaringan otot." }
+                ]
+            },
+            {
+                question: "Berapa anjuran minimal kita minum air putih dalam sehari agar tubuh terhindar dari dehidrasi saat olahraga PJOK?",
+                options: [
+                    { text: "Hanya 1 Gelas Saja", correct: false, reason: "Salah! Itu sangat kurang dan membahayakan fungsi ginjalmu." },
+                    { text: "Satu Botol Soda Besar", correct: false, reason: "Salah! Soda mengandung pemanis berlebih yang bikin cepat haus." },
+                    { text: "Minimal 8 Gelas Sehari", correct: true, reason: "Tepat sekali! Tubuh butuh minimal 8 gelas air agar metabolisme berjalan lancar." }
+                ]
+            },
+            {
+                question: "Menurut panduan sehat 'Isi Piringku', berapa bagiankah piring makan kita yang seharusnya diisi oleh kelompok Sayuran segar?",
+                options: [
+                    { text: "Hampir sepertiga (sama banyak dengan nasi)", correct: true, reason: "Benar! Sayuran dan makanan pokok harus seimbang porsinya di piring." },
+                    { text: "Sedikit sekali (sebagai hiasan saja)", correct: false, reason: "Salah. Tubuh butuh banyak serat sayur agar bab lancar." },
+                    { text: "Setengah piring penuh hanya sayur saja", correct: false, reason: "Salah. Tubuh tetap butuh karbohidrat dan lauk pauk sebagai energi penyeimbang." }
+                ]
+            },
+            {
+                question: "Apa efek yang terjadi jika kita terlalu sering mengonsumsi mie instan dan minuman soda manis?",
+                options: [
+                    { text: "Tubuh menjadi semakin tinggi dan lincah", correct: false, reason: "Tentu tidak! Makanan instan kekurangan zat pembangun tubuh." },
+                    { text: "Mudah lelah, gigi cepat berlubang, dan imunitas menurun", correct: true, reason: "Sempurna! Kombinasi gula dan garam berlebih memicu obesitas dan penyakit." },
+                    { text: "Kulit menjadi bersih dan mata menjadi lebih tajam", correct: false, reason: "Salah. Vitamin pada buah dan wortel-lah yang melakukan fungsi tersebut." }
+                ]
+            }
+        ];
+
+        const badgesDB = [
+            { id: 'b_welcome', name: 'Agen Baru', desc: 'Berhasil mendaftar masuk markas.', icon: '🎟️', condition: 'Registrasi nama agen' },
+            { id: 'b_reader', name: 'Kutu Buku Gizi', desc: 'Membaca seluruh lembar Ensiklopedia Gizi.', icon: '📖', condition: 'Selesaikan eksplorasi' },
+            { id: 'b_chef', name: 'Master Chef Sehat', desc: 'Menyusun piring makanan gizi seimbang dengan sempurna.', icon: '🍳', condition: 'Selesaikan Misi Piringku' },
+            { id: 'b_scientist', name: 'Ilmuwan Gizi', desc: 'Berhasil melakukan uji coba lab energi Riko.', icon: '🧪', condition: 'Selesaikan Misi Lab Energi' },
+            { id: 'b_detective', name: 'Detektif Utama', desc: 'Lulus kuis dengan nilai sempurna (100%).', icon: '🕵️‍♂️', condition: 'Kuis nilai 100%' }
+        ];
+
+
+        // --- FUNGSI UTAMA INVENTORI & NAVIGASI SCREEN ---
+        window.onload = function() {
+            loadFromLocalStorage();
+            updateUI();
+            
+            // Default sub-kategori eksplorasi pertama kali dibuka
+            showExploreCategory('karbo');
+            
+            // Salam Pembuka Suara Ramah Anak
+            setTimeout(() => {
+                if (appState.agentName) {
+                    speakText(`Assalamu'alaikum Agen ${appState.agentName}! Selamat datang kembali di Markas Agen Gizi Cilik. Mari kita lanjutkan misi hari ini.`);
+                } else {
+                    speakText("Assalamu'alaikum anak pintar! Selamat datang di Petualangan Agen Gizi Cilik. Tulis namamu di bawah untuk memulai misi rahasiamu ya!");
+                }
+            }, 1000);
+        };
+
+        function changeScreen(screenId) {
+            playSound('click');
+            
+            // Sembunyikan semua screen
+            document.getElementById('screen-home').classList.add('hidden');
+            document.getElementById('screen-dashboard').classList.add('hidden');
+            document.getElementById('screen-explore').classList.add('hidden');
+            document.getElementById('screen-piringku').classList.add('hidden');
+            document.getElementById('screen-impact').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-achievements').classList.add('hidden');
+
+            // Tampilkan screen yang dituju
+            if (screenId === 'home' && appState.agentName) {
+                // Jika sudah registrasi, arahkan langsung ke dashboard
+                document.getElementById('screen-dashboard').classList.remove('hidden');
+                appState.currentScreen = 'dashboard';
+            } else {
+                document.getElementById('screen-' + screenId).classList.remove('hidden');
+                appState.currentScreen = screenId;
+            }
+
+            // Trigger narasi otomatis saat ganti screen
+            triggerScreenNarration(screenId);
+            saveToLocalStorage();
+        }
+
+        function triggerScreenNarration(screenId) {
+            switch(screenId) {
+                case 'dashboard':
+                    speakText("Kamu sekarang berada di Markas Utama. Pilih satu dari empat misi penyelamatan gizi sehat di bawah untuk mengumpulkan poin!");
+                    break;
+                case 'explore':
+                    speakText("Misi Pertama: Ensiklopedia Makanan Bergizi. Klik macam-macam tab gizi di atas untuk membaca kekuatan rahasia makanan sehat!");
+                    break;
+                case 'piringku':
+                    speakText("Misi Kedua: Koki Piring Sehat. Mari susun makanan pokok, sayur, lauk, dan buahmu agar seimbang. Klik piringmu untuk memulai!");
+                    openPlateSelector('karbo'); // default buka kategori pertama
+                    break;
+                case 'impact':
+                    speakText("Misi Ketiga: Laboratorium Energi. Beri makan Riko dengan makanan sehat agar tenaganya penuh, atau jajanan manis yang bikin lemas!");
+                    break;
+                case 'quiz':
+                    appState.quiz.currentQuestionIndex = 0;
+                    appState.quiz.score = 0;
+                    loadQuizQuestion();
+                    speakText("Misi Keempat: Ujian Detektif Gizi. Baca soal kasus dengan teliti dan pilih jawaban paling sehat ya!");
+                    break;
+                case 'achievements':
+                    speakText("Luar biasa! Seluruh misi telah tuntas dengan sangat baik. Kamu resmi dinobatkan sebagai Agen Gizi Utama!");
+                    break;
+            }
+        }
+
+
+        // --- LOGIKA REGISTRASI AGEN ---
+        function selectAvatar(avatarId) {
+            playSound('click');
+            appState.avatar = avatarId;
+            
+            // Reset border selection
+            document.querySelectorAll('.avatar-option').forEach(el => {
+                el.classList.remove('border-emerald-500', 'bg-emerald-50', 'scale-105');
+                el.classList.add('border-slate-200', 'bg-slate-50');
+            });
+
+            // Set aktif border
+            const activeEl = document.getElementById('avatar-' + avatarId);
+            activeEl.classList.remove('border-slate-200', 'bg-slate-50');
+            activeEl.classList.add('border-emerald-500', 'bg-emerald-50', 'scale-105');
+        }
+
+        function registerAgent() {
+            const nameInput = document.getElementById('input-agent-name').value.trim();
+            if (!nameInput) {
+                playSound('fail');
+                showToast("⚠️ Nama Belum Diisi", "Tuliskan nama panggilanmu terlebih dahulu agar terdaftar di sistem markas!");
+                speakText("Tulis namamu dulu ya kawan!");
+                return;
+            }
+
+            appState.agentName = nameInput;
+            appState.xp += 20; // Hadiah registrasi awal
+            unlockBadge('b_welcome');
+            playSound('level-up');
+            
+            showToast("🎟️ Registrasi Berhasil!", `Selamat bergabung Agen ${nameInput}! Misi pertamamu menanti.`);
+            
+            updateUI();
+            changeScreen('dashboard');
+        }
+
+
+        // --- LOGIKA MISI 1: ENSIKLOPEDIA GIZI ---
+        let currentExploredCategory = 'karbo';
+        
+        function showExploreCategory(catId) {
+            playSound('click');
+            currentExploredCategory = catId;
+
+            // Reset tab styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2.5 rounded-full font-bold text-xs md:text-sm whitespace-nowrap transition-all border-2 border-slate-200 bg-white text-slate-600";
+            });
+
+            // Set active tab style
+            const activeTab = document.getElementById('tab-' + catId);
+            activeTab.className = "tab-btn px-4 py-2.5 rounded-full font-bold text-xs md:text-sm whitespace-nowrap transition-all border-2 border-emerald-500 bg-emerald-500 text-white shadow-md";
+
+            // Render Content
+            const data = exploreData[catId];
+            const contentArea = document.getElementById('explore-content-area');
+            
+            let examplesHTML = '';
+            data.examples.forEach(item => {
+                examplesHTML += `
+                    <div class="bg-slate-50 hover:bg-emerald-50 border border-slate-100 p-3 rounded-xl transition-all">
+                        <span class="font-extrabold text-sm text-slate-700 block">✨ ${item.name}</span>
+                        <span class="text-xs text-slate-500">${item.desc}</span>
+                    </div>
+                `;
+            });
+
+            contentArea.innerHTML = `
+                <div class="space-y-2">
+                    <h4 class="text-xl font-black text-emerald-600">${data.title}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">${data.role}</p>
+                </div>
+
+                <div>
+                    <h5 class="text-xs font-black text-slate-400 uppercase tracking-wider mb-2">Contoh Makanan Hebat:</h5>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${examplesHTML}
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-3 rounded-r-xl text-xs text-amber-800">
+                    <span class="font-bold block">💡 Fakta Gizi PJOK:</span>
+                    <p>${data.trivia}</p>
+                </div>
+            `;
+
+            // Catat progres eksplorasi
+            if (!appState.exploredCategories.includes(catId)) {
+                appState.exploredCategories.push(catId);
+                saveToLocalStorage();
+            }
+
+            // Atur tombol klaim XP jika sudah baca semua 5 kategori
+            const btnClaim = document.getElementById('btn-claim-explore');
+            if (appState.exploredCategories.length >= 5) {
+                btnClaim.className = "bg-amber-500 hover:bg-amber-600 pulse-light text-white font-extrabold px-5 py-2.5 rounded-xl text-sm transition-all shadow-md";
+            } else {
+                btnClaim.className = "bg-slate-200 text-slate-400 cursor-not-allowed font-extrabold px-5 py-2.5 rounded-xl text-sm transition-all";
+            }
+        }
+
+        function speakCurrentExploration() {
+            const data = exploreData[currentExploredCategory];
+            const voiceText = `${data.title}. ${data.role.replace(/\*\*/g, '')} Beberapa contohnya adalah: ${data.examples.map(e => e.name).join(', ')}.`;
+            speakText(voiceText);
+        }
+
+        function claimExplorationXP() {
+            if (appState.exploredCategories.length < 5) {
+                playSound('fail');
+                showToast("🔒 Misi Belum Selesai", `Kamu baru membaca ${appState.exploredCategories.length} dari 5 kategori gizi. Ayo baca semuanya ya!`);
+                speakText(`Kamu baru membaca ${appState.exploredCategories.length} kategori. Ayo selesaikan semua kategori dahulu!`);
+                return;
+            }
+
+            if (appState.unlockedBadges.includes('b_reader')) {
+                showToast("👍 Sudah Diklaim", "Kamu sudah menyelesaikan misi ini dan mendapatkan Lencana Kutu Buku Gizi!");
+                return;
+            }
+
+            appState.xp += 25;
+            unlockBadge('b_reader');
+            playSound('level-up');
+            showToast("📖 Misi Belajar Tuntas!", "Kamu mendapatkan +25 XP dan Lencana Kutu Buku Gizi!");
+            updateUI();
+            changeScreen('dashboard');
+        }
+
+
+        // --- LOGIKA MISI 2: KOKI PIRING SEHAT (ISI PIRINGKU) ---
+        let activePiringkuCategory = 'karbo';
+
+        function openPlateSelector(category) {
+            playSound('click');
+            activePiringkuCategory = category;
+
+            // Highlight piring bagian terpilih
+            document.querySelectorAll('[id^="plate-"]').forEach(el => {
+                el.classList.remove('ring-4', 'ring-indigo-400', 'ring-offset-2');
+            });
+            const selectedPlatePart = document.getElementById('plate-' + category);
+            if (selectedPlatePart) {
+                selectedPlatePart.classList.add('ring-4', 'ring-indigo-400', 'ring-offset-2');
+            }
+
+            // Ubah judul pemilih
+            const titleMap = {
+                karbo: "Pilih Makanan Pokok (Karbohidrat)",
+                sayuran: "Pilih Jenis Sayuran Hijau/Segar",
+                buahan: "Pilih Jenis Buah Penjaga Tubuh",
+                lauk: "Pilih Lauk Pauk Sumber Protein"
+            };
+            document.getElementById('selector-title').textContent = titleMap[category];
+
+            // Render Item Makanan
+            const items = foodItemsDB[category];
+            const selectorArea = document.getElementById('food-items-selector');
+            selectorArea.innerHTML = '';
+
+            items.forEach(item => {
+                const isSelected = appState.piringku[category] && appState.piringku[category].id === item.id;
+                const borderClass = isSelected ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-slate-50 hover:bg-slate-100/50';
+                
+                selectorArea.innerHTML += `
+                    <button onclick="selectFoodItem('${item.id}')" class="p-3 border-2 ${borderClass} rounded-2xl transition-all flex flex-col items-center justify-center text-center">
+                        <span class="text-3xl">${item.emoji}</span>
+                        <span class="text-xs font-bold text-slate-700 mt-1">${item.name}</span>
+                        <span class="text-[9px] bg-slate-200 px-1 rounded mt-1 uppercase font-black ${item.type === 'sehat' ? 'text-emerald-700 bg-emerald-100' : 'text-rose-700 bg-rose-100'}">${item.type === 'sehat' ? 'Sehat' : 'Kurang Sehat'}</span>
+                    </button>
+                `;
+            });
+
+            // Update box deskripsi
+            const descBox = document.getElementById('food-item-desc-box');
+            if (appState.piringku[category]) {
+                descBox.innerHTML = `<strong>${appState.piringku[category].emoji} ${appState.piringku[category].name}:</strong> ${appState.piringku[category].desc}`;
+            } else {
+                descBox.textContent = "Silakan klik salah satu menu makanan di atas untuk ditambahkan ke piring sehatmu.";
+            }
+
+            calculatePlateBalance();
+        }
+
+        function selectFoodItem(itemId) {
+            playSound('click');
+            const item = foodItemsDB[activePiringkuCategory].find(i => i.id === itemId);
+            appState.piringku[activePiringkuCategory] = item;
+
+            // Update visual piring langsung
+            document.getElementById(`plate-${activePiringkuCategory}-emoji`).textContent = item.emoji;
+            document.getElementById(`plate-${activePiringkuCategory}-label`).textContent = item.name;
+            document.getElementById(`plate-${activePiringkuCategory}-label`).className = "text-[10px] font-black text-slate-700 mt-1 text-center";
+
+            // Buka kembali selector untuk memperbarui status terpilih
+            openPlateSelector(activePiringkuCategory);
+            saveToLocalStorage();
+        }
+
+        function calculatePlateBalance() {
+            let filledCount = 0;
+            let healthyCount = 0;
+
+            const cats = ['karbo', 'sayuran', 'buahan', 'lauk'];
+            cats.forEach(c => {
+                if (appState.piringku[c]) {
+                    filledCount++;
+                    if (appState.piringku[c].type === 'sehat') {
+                        healthyCount++;
+                    }
+                }
+            });
+
+            const pBar = document.getElementById('piring-progress-bar');
+            const pText = document.getElementById('piring-score-text');
+
+            // Hitung persentase piring terisi & kesehatan
+            const percentage = (filledCount / 4) * 100;
+            pBar.style.width = percentage + "%";
+
+            if (filledCount < 4) {
+                pText.textContent = `Piringmu baru terisi ${filledCount}/4 bagian...`;
+                pText.className = "text-amber-500 font-bold";
+            } else {
+                if (healthyCount === 4) {
+                    pText.textContent = "Lengkap & Gizi Super Seimbang! 🌟";
+                    pText.className = "text-emerald-600 font-black";
+                } else if (healthyCount >= 2) {
+                    pText.textContent = "Cukup Seimbang, tapi bisa lebih sehat! 👍";
+                    pText.className = "text-yellow-600 font-black";
+                } else {
+                    pText.textContent = "Kurang Sehat! Terlalu banyak zat pengawet/gula. ⚠️";
+                    pText.className = "text-rose-600 font-black";
+                }
+            }
+        }
+
+        function evaluatePiringku() {
+            // Cek apakah piring sudah terisi penuh
+            const cats = ['karbo', 'sayuran', 'buahan', 'lauk'];
+            let incomplete = false;
+            cats.forEach(c => {
+                if (!appState.piringku[c]) incomplete = true;
+            });
+
+            if (incomplete) {
+                playSound('fail');
+                showToast("🍽️ Piring Belum Penuh!", "Pastikan kamu mengisi seluruh 4 kompartemen piring: Makanan Pokok, Sayur, Lauk Pauk, dan Buah!");
+                speakText("Piring makanmu belum lengkap kawan! Isi semua bagian piring dahulu ya.");
+                return;
+            }
+
+            // Evaluasi Skor Kesehatan
+            let healthyCount = 0;
+            cats.forEach(c => {
+                if (appState.piringku[c].type === 'sehat') healthyCount++;
+            });
+
+            if (healthyCount === 4) {
+                appState.xp += 30;
+                unlockBadge('b_chef');
+                playSound('level-up');
+                showToast("🏆 Sempurna! Piring Gizi Seimbang", "Wow, kamu berhasil memadukan makanan sehat! Dapat +30 XP & Lencana Koki Piring Sehat!");
+                speakText("Selamat! Piring makan gizi seimbangmu sempurna sekali! Tubuhmu pasti sehat dan kuat.");
+                changeScreen('dashboard');
+            } else if (healthyCount >= 2) {
+                appState.xp += 15;
+                playSound('success');
+                showToast("👍 Bagus, Tapi Ayo Sempurnakan!", "Piring makanmu sudah cukup baik, tapi cobalah ganti makanan olahan/kurang sehat dengan alternatif alami agar mendapat lencana emas!");
+                speakText("Hampir sempurna! Tapi cobalah memilih makanan yang lebih sehat lagi kawan!");
+                changeScreen('dashboard');
+            } else {
+                playSound('fail');
+                showToast("⚠️ Menu Kurang Sehat", "Piringmu didominasi makanan instan tinggi natrium dan pemanis buatan. Rombak piringmu demi kesehatan organ Riko!");
+                speakText("Aduh, makanan ini kurang sehat bagi organ tubuh. Mari coba ganti dengan bahan alami ya.");
+            }
+            updateUI();
+        }
+
+
+        // --- LOGIKA MISI 3: LAB ENERGI & DAMPAKNYA ---
+        const rikoEmojis = {
+            healthy: '👦',
+            super: '🏃‍♂️',
+            sick: '🤮',
+            tired: '💤'
+        };
+
+        function feedRiko(foodKey) {
+            playSound('click');
+            const rikoDisplay = document.getElementById('riko-emoji');
+            
+            // Efek makan (Scale-up sebentar)
+            rikoDisplay.classList.add('scale-125');
+            setTimeout(() => rikoDisplay.classList.remove('scale-125'), 300);
+
+            let energyDelta = 0;
+            let healthDelta = 0;
+            let feedbackText = "";
+            let eatSound = "success";
+
+            switch(foodKey) {
+                case 'apel':
+                    energyDelta = 15;
+                    healthDelta = 10;
+                    feedbackText = `"Kriuk! Apel segar ini sangat manis alami. Vitaminnya melindungiku dari flu!"`;
+                    break;
+                case 'donat':
+                    energyDelta = 25; // Energi tinggi sesaat (Sugar rush)
+                    healthDelta = -15; // Kesehatan turun
+                    feedbackText = `"Hore donat manis! Eh tapi... kok setelah ini perutku jadi mulas dan ngantuk ya?"`;
+                    eatSound = "fail";
+                    break;
+                case 'telur':
+                    energyDelta = 15;
+                    healthDelta = 15;
+                    feedbackText = `"Telur rebus kaya protein! Otot lenganku terasa makin kencang untuk latihan lempar bola PJOK!"`;
+                    break;
+                case 'soda':
+                    energyDelta = 10;
+                    healthDelta = -20;
+                    feedbackText = `"Ah segar sodanya... tapi aduh, gigiku rasanya ngilu dan tenggorokanku gatal sekali."`;
+                    eatSound = "fail";
+                    break;
+                case 'sayur':
+                    energyDelta = 10;
+                    healthDelta = 20;
+                    feedbackText = `"Sup sayur hangat yang super segar! Pencernaanku jadi lancar dan perut terasa nyaman."`;
+                    break;
+                case 'mie':
+                    energyDelta = 20;
+                    healthDelta = -15;
+                    feedbackText = `"Rasanya gurih banget, tapi natrium garamnya yang tinggi bikin aku cepat kehausan dan lemas."`;
+                    eatSound = "fail";
+                    break;
+                case 'air':
+                    energyDelta = 5;
+                    healthDelta = 15;
+                    feedbackText = `"Gluk gluk gluk... Segar sekali air putih ini! Rasa haus langsung sirna dan otakku segar kembali."`;
+                    break;
+                case 'keripik':
+                    energyDelta = 10;
+                    healthDelta = -10;
+                    feedbackText = `"Asin dan renyah, tapi tenggorokanku seret. Aku butuh air minum yang banyak sekarang!"`;
+                    eatSound = "fail";
+                    break;
+            }
+
+            // Update State dengan batas minimum 0 dan maksimum 100
+            appState.riko.energy = Math.max(0, Math.min(100, appState.riko.energy + energyDelta));
+            appState.riko.health = Math.max(0, Math.min(100, appState.riko.health + healthDelta));
+
+            // Mainkan suara respons
+            playSound(eatSound);
+
+            // Update Tampilan Karakter & Dialog
+            updateRikoVisuals(feedbackText);
+            saveToLocalStorage();
+        }
+
+        function updateRikoVisuals(speechText) {
+            const emojiEl = document.getElementById('riko-emoji');
+            const titleEl = document.getElementById('riko-status-title');
+            const speechEl = document.getElementById('riko-status-speech');
+
+            const energy = appState.riko.energy;
+            const health = appState.riko.health;
+
+            // Update progress bars & labels
+            document.getElementById('riko-energy-bar').style.width = energy + "%";
+            document.getElementById('riko-energy-val').textContent = energy + "%";
+            document.getElementById('riko-health-bar').style.width = health + "%";
+            document.getElementById('riko-health-val').textContent = health + "%";
+
+            // Atur ekspresi emoji berdasarkan parameter kesehatan
+            if (health <= 30) {
+                emojiEl.textContent = rikoEmojis.sick;
+                emojiEl.className = "text-8xl filter saturate-50 transition-all duration-300";
+                titleEl.textContent = "Riko (Sedang Sakit / Kurang Gizi)";
+                titleEl.className = "text-lg font-black text-rose-600 mt-2";
+            } else if (energy <= 30) {
+                emojiEl.textContent = rikoEmojis.tired;
+                emojiEl.className = "text-8xl opacity-85 transition-all duration-300";
+                titleEl.textContent = "Riko (Kelelahan / Loyo)";
+                titleEl.className = "text-lg font-black text-amber-600 mt-2";
+            } else if (health >= 80 && energy >= 70) {
+                emojiEl.textContent = rikoEmojis.super;
+                emojiEl.className = "text-8xl bouncing-effect transition-all duration-300";
+                titleEl.textContent = "Riko (Sangat Sehat & Aktif!) ⚡";
+                titleEl.className = "text-lg font-black text-emerald-600 mt-2";
+            } else {
+                emojiEl.textContent = rikoEmojis.healthy;
+                emojiEl.className = "text-8xl bouncing-effect transition-all duration-300";
+                titleEl.textContent = "Riko (Cukup Bugar)";
+                titleEl.className = "text-lg font-black text-slate-700 mt-2";
+            }
+
+            if (speechText) {
+                speechEl.textContent = speechText;
+                speakText(speechText);
+            }
+        }
+
+        function resetRikoSim() {
+            playSound('click');
+            appState.riko.energy = 50;
+            appState.riko.health = 50;
+            updateRikoVisuals(`"Ayo kita mulai penelitian gizinya dari awal lagi kawan! Aku sudah siap."`);
+        }
+
+        function claimImpactXP() {
+            if (appState.riko.health >= 80 && appState.riko.energy >= 70) {
+                if (appState.unlockedBadges.includes('b_scientist')) {
+                    showToast("👍 Sudah Selesai", "Kamu sudah menyelesaikan misi riset ini sebelumnya!");
+                    return;
+                }
+                appState.xp += 30;
+                unlockBadge('b_scientist');
+                playSound('level-up');
+                showToast("🧪 Riset Berhasil!", "Kamu berhasil menjaga Riko pada kondisi Prima! Dapat +30 XP & Lencana Ilmuwan Gizi.");
+                speakText("Bagus sekali penelitianmu di laboratorium gizi!");
+                changeScreen('dashboard');
+            } else {
+                playSound('fail');
+                showToast("🧪 Kondisi Belum Prima", "Kamu harus membuat tingkat energi Riko minimal 70% dan kesehatan organ minimal 80% dengan memberinya makanan alami!");
+                speakText("Tingkatkan kesehatan organ dan energi Riko sampai berwarna hijau berkilau terlebih dahulu!");
+            }
+            updateUI();
+        }
+
+
+        // --- LOGIKA MISI 4: KUIS DETEKTIF GIZI ---
+        function loadQuizQuestion() {
+            const currentQ = quizData[appState.quiz.currentQuestionIndex];
+            
+            // Update progress info
+            document.getElementById('quiz-progress-text').textContent = `Kasus Ke-${appState.quiz.currentQuestionIndex + 1} dari 5`;
+            const progressPercent = ((appState.quiz.currentQuestionIndex + 1) / 5) * 100;
+            document.getElementById('quiz-progress-bar').style.width = progressPercent + "%";
+
+            // Sembunyikan feedback
+            const fbBox = document.getElementById('quiz-feedback');
+            fbBox.classList.add('hidden');
+
+            // Render pertanyaan
+            document.getElementById('quiz-question-text').textContent = currentQ.question;
+
+            // Render opsi
+            const optContainer = document.getElementById('quiz-options-container');
+            optContainer.innerHTML = '';
+
+            currentQ.options.forEach((opt, idx) => {
+                optContainer.innerHTML += `
+                    <button onclick="submitQuizAnswer(${idx})" class="w-full text-left p-4 bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 rounded-2xl font-bold text-sm md:text-base text-slate-700 transition-all">
+                        ${String.fromCharCode(65 + idx)}. ${opt.text}
+                    </button>
+                `;
+            });
+        }
+
+        function submitQuizAnswer(optIndex) {
+            const currentQ = quizData[appState.quiz.currentQuestionIndex];
+            const selectedOpt = currentQ.options[optIndex];
+            const fbBox = document.getElementById('quiz-feedback');
+            
+            fbBox.classList.remove('hidden');
+
+            if (selectedOpt.correct) {
+                appState.quiz.score += 20;
+                playSound('success');
+                fbBox.className = "rounded-2xl p-4 text-xs md:text-sm font-bold flex items-center space-x-3 bg-emerald-100 text-emerald-800 border-2 border-emerald-300";
+                fbBox.innerHTML = `<span>🎉</span> <div><strong>Benar!</strong> ${selectedOpt.reason}</div>`;
+                speakText("Hebat sekali! Jawabanmu benar.");
+            } else {
+                playSound('fail');
+                fbBox.className = "rounded-2xl p-4 text-xs md:text-sm font-bold flex items-center space-x-3 bg-rose-100 text-rose-800 border-2 border-rose-300";
+                fbBox.innerHTML = `<span>❌</span> <div><strong>Belum Tepat.</strong> ${selectedOpt.reason}</div>`;
+                speakText("Aduh, jawabanmu masih kurang tepat.");
+            }
+
+            // Nonaktifkan semua pilihan jawaban agar tidak bisa di-klik lagi saat transisi soal
+            document.querySelectorAll('#quiz-options-container button').forEach(b => b.disabled = true);
+
+            // Jeda 2.5 detik lalu lanjut ke soal berikutnya
+            setTimeout(() => {
+                appState.quiz.currentQuestionIndex++;
+                if (appState.quiz.currentQuestionIndex < quizData.length) {
+                    loadQuizQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }, 2500);
+        }
+
+        function finishQuiz() {
+            const finalScore = appState.quiz.score;
+            appState.xp += finalScore; // Tambahkan skor kuis langsung ke XP
+
+            if (finalScore === 100) {
+                unlockBadge('b_detective');
+                playSound('level-up');
+                showToast("🕵️‍♂️ Detektif Gizi Utama!", "Sempurna! Kamu lulus Ujian Keagenan dengan skor 100%! Dapat Lencana Detektif Utama!");
+                speakText("Luar biasa kawan! Kamu berhasil melibas kuis dengan nilai sempurna seratus!");
+            } else {
+                playSound('success');
+                showToast("🕵️‍♂️ Evaluasi Selesai", `Kamu menyelesaikan ujian dengan skor ${finalScore}/100. Poin ditambahkan ke XP!`);
+                speakText(`Kamu meraih nilai ${finalScore} dari seratus. Kerja bagus!`);
+            }
+
+            updateUI();
+            
+            // Tampilkan Screen Penghargaan Akhir
+            changeScreen('achievements');
+        }
+
+
+        // --- REWARD SYSTEM: LENCANA / BADGES ---
+        function unlockBadge(badgeId) {
+            if (!appState.unlockedBadges.includes(badgeId)) {
+                appState.unlockedBadges.push(badgeId);
+                saveToLocalStorage();
+                renderBadges();
+            }
+        }
+
+        function renderBadges() {
+            const container = document.getElementById('badges-container');
+            const finalContainer = document.getElementById('final-badges-container');
+            
+            let badgesHTML = '';
+            badgesDB.forEach(badge => {
+                const isUnlocked = appState.unlockedBadges.includes(badge.id);
+                if (isUnlocked) {
+                    badgesHTML += `
+                        <div class="bg-amber-50 border-2 border-amber-300 p-3 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm">
+                            <span class="text-3xl bouncing-effect">${badge.icon}</span>
+                            <span class="text-xs font-black text-slate-700 mt-1">${badge.name}</span>
+                            <span class="text-[9px] text-amber-600 font-bold">${badge.desc}</span>
+                        </div>
+                    `;
+                } else {
+                    badgesHTML += `
+                        <div class="bg-slate-50 border-2 border-slate-200 border-dashed p-3 rounded-2xl flex flex-col items-center justify-center text-center opacity-40">
+                            <span class="text-3xl filter grayscale">🔒</span>
+                            <span class="text-xs font-black text-slate-400 mt-1">${badge.name}</span>
+                            <span class="text-[9px] text-slate-400 font-bold">${badge.condition}</span>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = badgesHTML;
+            if (finalContainer) {
+                finalContainer.innerHTML = badgesHTML;
+            }
+        }
+
+
+        // --- SISTEM PERSISTENSI DATA (localStorage) ---
+        function saveToLocalStorage() {
+            localStorage.setItem('agen_gizi_cilik_v1', JSON.stringify(appState));
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('agen_gizi_cilik_v1');
+            if (saved) {
+                try {
+                    appState = JSON.parse(saved);
+                    // Sesuaikan state piring jika ada format rusak
+                    if (!appState.piringku) {
+                        appState.piringku = { karbo: null, sayuran: null, buahan: null, lauk: null };
+                    }
+                } catch (e) {
+                    console.log("Gagal membaca penyimpanan lokal, mereset state.");
+                }
+            }
+        }
+
+        function resetData() {
+            if (confirm("Apakah kamu yakin ingin mereset seluruh poin dan lencana yang telah kamu raih? Ayo kita mulai petualangan baru!")) {
+                localStorage.removeItem('agen_gizi_cilik_v1');
+                appState = {
+                    agentName: '',
+                    avatar: 'avatar1',
+                    xp: 0,
+                    unlockedBadges: [],
+                    currentScreen: 'home',
+                    exploredCategories: [],
+                    piringku: { karbo: null, sayuran: null, buahan: null, lauk: null },
+                    riko: { energy: 50, health: 50 },
+                    quiz: { currentQuestionIndex: 0, score: 0 },
+                    audioEnabled: true
+                };
+                
+                // Set default display piring kembali kosong
+                ['karbo', 'sayuran', 'buahan', 'lauk'].forEach(c => {
+                    const defaultEmoji = { karbo: '🍚', sayuran: '🥗', buahan: '🍎', lauk: '🍗' };
+                    document.getElementById(`plate-${c}-emoji`).textContent = defaultEmoji[c];
+                    document.getElementById(`plate-${c}-label`).textContent = "Klik untuk memilih";
+                    document.getElementById(`plate-${c}-label`).className = "text-[10px] font-bold text-slate-500 mt-1 text-center";
+                });
+
+                document.getElementById('input-agent-name').value = '';
+                playSound('level-up');
+                updateUI();
+                changeScreen('home');
+                showToast("🗑️ Progres Direset", "Seluruh data petualangan lamamu telah dibersihkan.");
+            }
+        }
+
+        function updateUI() {
+            // Update Header XP
+            document.getElementById('header-xp').textContent = appState.xp + " XP";
+            
+            // Dashboard Display
+            document.getElementById('dash-avatar-display').textContent = getAvatarEmoji(appState.avatar);
+            document.getElementById('dash-name-display').textContent = "Agen " + (appState.agentName || 'Tamu');
+            document.getElementById('dash-points-display').textContent = appState.xp + " XP";
+
+            // Final Display
+            const fp = document.getElementById('final-points');
+            if (fp) fp.textContent = appState.xp + " XP";
+
+            // Update Lemari Lencana
+            renderBadges();
+        }
+
+        function getAvatarEmoji(id) {
+            const map = { avatar1: '👦', avatar2: '👧', avatar3: '👲', avatar4: '🧕' };
+            return map[id] || '👦';
+        }
+
+
+        // --- ALAT BANTU: NOTIFIKASI TOAST / MODAL INDAH ---
+        function showToast(title, message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-white border-l-4 border-emerald-500 shadow-md rounded-xl p-4 flex flex-col justify-start space-y-1 transform translate-y-4 opacity-0 transition-all duration-300";
+            
+            toast.innerHTML = `
+                <span class="font-extrabold text-sm text-slate-700">${title}</span>
+                <span class="text-xs text-slate-500">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Animasi masuk
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 100);
+
+            // Hapus otomatis dalam 4.5 detik
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+
+        // --- LOGIKA BERBAGI (SHARE GAME) ---
+        function shareGame() {
+            playSound('click');
+            const url = window.location.href;
+            const textToShare = `Hai kawan-kawan! Yuk ikutan bermain game "Petualangan Agen Gizi Cilik" PJOK Kelas 3 MI. Aku sudah mengumpulkan ${appState.xp} XP dan meraih lencana pahlawan kesehatan lho! Main gratis di sini: ${url}`;
+            
+            try {
+                // Gunakan cara teraman menyalin teks ke papan klip demi keamanan iframe/perangkat mobile
+                const dummy = document.createElement("textarea");
+                document.body.appendChild(dummy);
+                dummy.value = textToShare;
+                dummy.select();
+                document.execCommand("copy");
+                document.body.removeChild(dummy);
+
+                showToast("🔗 Link Disalin!", "Teks ajakan bermain beserta tautan game telah tersalin ke papan klip perangkatmu. Kirimkan langsung ke WhatsApp Guru atau temanmu!");
+                speakText("Tautan berbagi berhasil disalin!");
+            } catch (err) {
+                console.error("Gagal menyalin tautan", err);
+                showToast("⚠️ Gagal Menyalin", "Perangkatmu membatasi fitur salin otomatis. Silakan bagikan alamat URL di atas secara manual.");
+            }
+        }
+    </script>
+</body>
+</html>
